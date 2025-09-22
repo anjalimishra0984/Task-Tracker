@@ -6,7 +6,7 @@ import { isValidTaskTitle, isValidDeadline } from "../utils/validations";
  * @param {Function} addTask - Function to add new task
  * @param {Object|null} editingTask - task being edit
  * @param {Function} updateTask - Function to update existing task
- * @param {Function} cancelTaskEdit - Function to cancel edit mode
+ * @param {Function} cancelEdit - Function to cancel edit mode
  */
 
 const TaskForm = ({ addTask, editingTask, updateTask, cancelEdit }) => {
