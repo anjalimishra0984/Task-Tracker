@@ -3,6 +3,16 @@ import TaskItem from "./TaskItem";
 
 const categories = ["Work", "Personal", "Study", "Other"];
 
+/**
+ *
+ * @param {Array} tasks - Array of task
+ * @param {Function} toggleComplete - mark a task
+ * @param {Function} editTask - Edit task
+ * @param {Function} deleteTask - delete task
+ * @param {boolean} show - check panel is visible
+ * @param {Function} onClose - close panel
+ */
+
 const CategoryPanel = ({
   tasks,
   toggleComplete,
@@ -11,8 +21,12 @@ const CategoryPanel = ({
   show,
   onClose,
 }) => {
+  //state selected category
   const [selectedCategory, setSelectedCategory] = useState("Work");
+  //state for filter
   const [filter, setFilter] = useState("all");
+
+  //filter tasks
 
   const categoryTasks = tasks.filter(
     (t) =>
@@ -38,13 +52,14 @@ const CategoryPanel = ({
           <button
             key={cat}
             className={selectedCategory === cat ? "active" : ""}
-            onClick={() => selectedCategory(cat)}
+            onClick={() => setSelectedCategory(cat)}
           >
             {cat}
           </button>
         ))}
       </div>
 
+      {/*task filter btn*/}
       <div className="filters small-filters">
         {["all", "completed", "pending"].map((f) => (
           <button
@@ -57,6 +72,7 @@ const CategoryPanel = ({
         ))}
       </div>
 
+      {/*task list based on selected category & filter*/}
       <ul className="task-list side-list">
         {categoryTasks.length > 0 ? (
           categoryTasks.map((task) => (

@@ -1,4 +1,12 @@
+/**
+ *
+ * @param {Object}  task - task object
+ * @param {Function} toggleComplete - toggle task completion
+ * @param {Function} editTask - open edit mode
+ * @param {Function} deleteTask - deletes task
+ */
 const TaskItem = ({ task, toggleComplete, editTask, deleteTask }) => {
+  //check if the task is overdue
   const isOverdue = task.deadline && new Date(task.deadline) < new Date();
   return (
     <li
@@ -6,6 +14,7 @@ const TaskItem = ({ task, toggleComplete, editTask, deleteTask }) => {
        ${task.completed ? "completed" : ""}
        ${isOverdue && !task.completed ? "overdue" : ""}`}
     >
+      {/*left section */}
       <div className="task-left">
         <input
           type="checkbox"
@@ -19,6 +28,7 @@ const TaskItem = ({ task, toggleComplete, editTask, deleteTask }) => {
           </small>
         </div>
       </div>
+      {/*edit & del btn */}
       <div className="actions">
         <button className="edit-button" onClick={() => editTask(task)}>
           Edit

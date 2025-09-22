@@ -1,6 +1,15 @@
 import TaskItem from "./TaskItem";
 
+/**
+ *
+ * @param {Array} tasks - Array of task
+ * @param {string} filter - filter applied
+ * @param {Function} toggleComplete - marks task as complete r incomplete
+ * @param {Function} editTask - edits a task
+ * @param {Function} deleteTask - deletes a task
+ */
 const TaskList = ({ tasks, filter, toggleComplete, editTask, deleteTask }) => {
+  //msg shows when there is no task
   if (!tasks || tasks.length === 0) {
     return (
       <p className="no-task-msg">
